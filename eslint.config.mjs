@@ -12,7 +12,7 @@ export default tseslint.config(
   ...tseslint.configs.recommended,
   prettierConfig,
   {
-    files: ['api/**/*.ts', 'src/**/*.ts'],
+    files: ['api/**/*.ts', 'src/**/*.ts', 'test/**/*.ts'],
     languageOptions: {
       ecmaVersion: 'latest',
       sourceType: 'module',
