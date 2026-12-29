@@ -1,54 +1,17 @@
-interface Organization {
-  organizationId: number;
-  name: string;
-  type: 'community' | 'university' | 'company' | 'high_school';
-  rating: number;
-  userCount: number;
-  voteCount: number;
-  solvedCount: number;
-  color: string;
-}
-
-interface Badge {
-  badgeId: string;
-  badgeImageUrl: string;
-  displayName: string;
-  displayDescription: string;
-}
-
-interface Background {
-  backgroundId: string;
-  backgroundImageUrl: string;
-  author: string;
-  authorUrl: string;
-  displayName: string;
-  displayDescription: string;
-}
-
-export interface UserInformation {
+// Fields used from GET /api/v4/users/{handle}.
+export interface UserProfile {
   handle: string;
-  bio: string;
-  organizations: Organization[];
-  badge?: Badge;
-  background: Background;
-  profileImageUrl: string;
+  bio: string | null;
   solvedCount: number;
-  voteCount: number;
-  exp: number;
-  tier: number;
+  tier: number | null;
   rating: number;
-  ratingByProblemSum: number;
-  ratingByClass: number;
-  ratingBySolvedCount: number;
-  ratingByVoteCount: number;
   class: number;
-  classDecoration: 'none' | 'silver' | 'gold';
-  rivalCount: number;
-  reverseRivalCount: number;
-  maxStreak: number;
-  rank: number;
-  isRival?: boolean;
-  isReverseRival?: boolean;
+  badge: { imageUrl: string } | null;
+}
+
+export interface UserInformation extends Omit<UserProfile, 'badge'> {
+  rank: number | null;
+  badgeImage: string | null;
 }
 
 export type TierRank =

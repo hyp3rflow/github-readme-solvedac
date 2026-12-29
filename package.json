@@ -4,9 +4,6 @@
   "description": "",
   "main": "index.js",
   "type": "module",
-  "dependencies": {
-    "got-scraping": "^4.2.1"
-  },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@vercel/node": "^5.7.15",
@@ -15,12 +12,13 @@
     "eslint-plugin-prettier": "^5.5.5",
     "globals": "^17.6.0",
     "prettier": "^3.8.3",
+    "tsx": "4.21.0",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.59.2"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "lint": "eslint src",
+    "test": "tsx --test test/*.test.ts",
+    "lint": "eslint api src test",
     "lint:fix": "yarn lint --fix",
     "typecheck": "tsc --noEmit"
   },

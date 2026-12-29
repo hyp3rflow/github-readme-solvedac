@@ -1,7 +1,6 @@
 import classSvg from '../../assets/classSvg.js';
 import tierSvg from '../../assets/tierSvg.js';
-import { fetchImage } from '../fetch/index.js';
-import { UserInformation } from '../types/index.js';
+import type { UserInformation } from '../types/index.js';
 import { sanitizeString } from '../utils/sanitizer.js';
 import { getTierRank, getTierString } from './converters.js';
 import { getGlobalStyle, getMasterGradient } from './templates.js';
@@ -23,26 +22,21 @@ class CardBuilder {
     this.data = data;
   }
 
-  async render() {
+  render() {
     const {
       handle,
       bio,
-      tier,
+      tier: profileTier,
       rank,
       solvedCount,
       class: classNumber,
-      badge,
+      badgeImage,
       rating,
     } = this.data;
 
+    const tier = profileTier ?? 0;
     const tierString = getTierString(tier);
     const tierRank = getTierRank(tier).toLowerCase();
-    const getTierSvg = (tier: number) => tierSvg[tier];
-    const getClassSvg = (classNumber: number) => classSvg[classNumber];
-    const badgeImageUrl = badge?.badgeImageUrl;
-    const fetchBadgeImage = badgeImageUrl
-      ? await fetchImage(badgeImageUrl)
-      : '';
 
     return `<svg
         width="${this.width}"
@@ -67,13 +61,13 @@ class CardBuilder {
       />
       <g class="profile" data-testid="card-title" transform="translate(20, 20)">
         <foreignObject class="profile-image ${tierRank}-filter" width="300" height="300" x="8" y="5">
-          ${getTierSvg(tier)}
+          ${tierSvg[tier]}
         </foreignObject>
-        <text x="105" y="20.5" class="header">${handle}</text>
+        <text x="105" y="20.5" class="header">${sanitizeString(handle)}</text>
         <g transform="translate(105, 28)">
           <foreignObject width="400" height="100">
             <xhtml:span class="bio">
-              ${sanitizeString(bio)}
+              ${sanitizeString(bio ?? '')}
             </xhtml:span>
           </foreignObject>
         </g>
@@ -86,7 +80,7 @@ class CardBuilder {
           <xhtml:div class="flex-row box">
             <xhtml:div class="item-box box">
               <xhtml:div class="item-title">전체 랭킹</xhtml:div>
-              <xhtml:div class="item-number">${rank}</xhtml:div>
+              <xhtml:div class="item-number">${rank ?? '-'}</xhtml:div>
             </xhtml:div>
             <xhtml:div class="item-box box">
               <xhtml:div class="item-title">문제 해결 수</xhtml:div>
@@ -98,11 +92,12 @@ class CardBuilder {
 
       <g class="badge" data-testid="card-badge" transform="translate(585, 10)">
         <foreignObject width="55" height="55" x="50">
-          ${getClassSvg(classNumber)}
+          ${classSvg[classNumber]}
         </foreignObject>
         ${
-          badgeImageUrl &&
-          `<image href="data:image/jpeg;charset=utf-8;base64,${fetchBadgeImage}" width="45" height="45" y="5"/>`
+          badgeImage
+            ? `<image href="${badgeImage}" width="45" height="45" y="5"/>`
+            : ''
         }
       </g>
     </svg>`;

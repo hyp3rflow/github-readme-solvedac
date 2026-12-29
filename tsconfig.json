@@ -13,5 +13,5 @@
     "noEmit": true,
     "verbatimModuleSyntax": false
   },
-  "include": ["api/**/*.ts", "src/**/*.ts"]
+  "include": ["api/**/*.ts", "src/**/*.ts", "test/**/*.ts"]
 }
